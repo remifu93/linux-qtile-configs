@@ -25,3 +25,6 @@ kvantum-qt5
 firefox
 fontconfig
 exo
+xorg-xwayland
+qt5-wayland
+wl-clipboard

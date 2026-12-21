@@ -1,10 +1,10 @@
 # Linux Qtile Configs
 
-Escritorio Tokyo Night para Arch Linux con Qtile sobre X11. La barra tiene fondo oscuro, indicadores de temperatura, sonido y batería, y un icono para cada modo de ventanas. Picom mantiene Alacritty al 90 % de opacidad.
+Escritorio Tokyo Night para Arch Linux con Qtile sobre X11 o Wayland. La barra tiene fondo oscuro, indicadores de temperatura, sonido y batería, y un icono para cada modo de ventanas. Alacritty mantiene el 90 % de opacidad mediante Picom en X11 y el compositor de Qtile en Wayland.
 
 ## Restaurar en otro ordenador
 
-Para la persona o el agente que haga la instalación, empieza en una cuenta de usuario normal con Arch ya instalado. Comprueba que Xorg funciona con la GPU del equipo. Conserva el gestor de inicio, los controladores y el sistema de sonido existentes. La máquina de referencia usa LightDM y PipeWire.
+Para la persona o el agente que haga la instalación, empieza en una cuenta de usuario normal con Arch ya instalado. Comprueba los controladores gráficos del equipo. Conserva el gestor de inicio, los controladores y el sistema de sonido existentes. La máquina de referencia usa LightDM y PipeWire.
 
 ### 1. Descargar e instalar las dependencias
 
@@ -37,28 +37,79 @@ Para deshacer las sustituciones, cierra las aplicaciones afectadas y copia el co
 
 ### 3. Iniciar y comprobar
 
-- Si tu shell de inicio no es Zsh y quieres usarlo, ejecuta `chsh -s "$(command -v zsh)"`. Cierra la sesión y selecciona **Qtile** en el gestor de inicio X11. Desde una consola sin gestor gráfico puedes usar `startx "$HOME/.config/qtile/start-qtile.sh"`.
-- Comprueba que `pgrep -a picom` muestra una sola instancia. Qtile lo inicia al entrar. Si GLX causa fallos gráficos, prueba el backend `xrender` en la copia local de Picom.
-- Abre Alacritty y verifica el prompt de dos líneas y los emojis con `printf '🟢 🟠 🟡\\n'`. Se enlaza Twemoji Mozilla desde Firefox si está disponible. Si falta, instala `noto-fonts-emoji`, ejecuta `fc-cache -f` y vuelve a abrir Alacritty.
+- Si tu shell de inicio no es Zsh y quieres usarlo, ejecuta `chsh -s "$(command -v zsh)"`.
+
+Elige una sesión después de cerrar la anterior. Recargar la configuración no cambia de X11 a Wayland.
+
+- **Wayland**. Selecciona **Qtile (Wayland)** si el gestor de inicio ofrece esa opción. Si no aparece, inicia sesión en una consola virtual local y ejecuta `~/.config/qtile/start-qtile.sh wayland`. El script ejecuta `qtile start -b wayland`. No uses `startx` ni Picom en esta sesión.
+- **X11**. Selecciona **Qtile** en el gestor de inicio o ejecuta `startx "$HOME/.config/qtile/start-qtile.sh"` desde una consola sin sesión gráfica activa. Qtile inicia Picom una sola vez. Si GLX causa fallos gráficos, prueba el backend `xrender` en la copia local de Picom.
+
+En Arch con la versión de Qtile usada aquí, el arranque de Wayland requiere `/usr/bin/Xwayland`. Si ya tenías el perfil X11 instalado, actualiza el repositorio, revisa y aplica los archivos del paso 2 e instala las dependencias adicionales con `sudo pacman -Syu --needed xorg-xwayland qt5-wayland wl-clipboard`. El paquete de Rofi de este equipo incluye soporte Wayland.
+
+En una terminal abierta desde Qtile, comprueba `echo "$XDG_SESSION_TYPE $WAYLAND_DISPLAY"`. En Wayland debe aparecer `wayland` seguido del nombre de la pantalla. Prueba el portapapeles con `printf prueba | wl-copy && wl-paste`. Si el gestor de inicio no ofrece Wayland, puedes seguir usando X11.
+
+### 4. Comprobar el escritorio
+
+- Abre Alacritty y verifica el prompt de dos líneas y los emojis con `printf '🟢 🟠 🟡\n'`. Se enlaza Twemoji Mozilla desde Firefox si está disponible. Si falta, instala `noto-fonts-emoji`, ejecuta `fc-cache -f` y vuelve a abrir Alacritty.
 - Ajusta `font.size` en Alacritty según la densidad de la pantalla. El original usa JetBrains Mono a 6.5 puntos. La barra usa JetBrainsMono Nerd Font a 13.
 - Prueba los tres modos y los dos lanzadores. En un sobremesa puedes retirar `widget.Battery` de la barra. Comprueba los sensores con `sensors` y el mezclador con `amixer`.
 - Si falla la configuración, revisa `~/.local/share/qtile/qtile.log`. Ejecuta `qtile check` después de editar y recarga con Super + Ctrl + R.
 
-## Atajos
+## Atajos de Qtile
+
+**Super** es la tecla Windows o Meta. Los números de grupo son los de la fila superior. Los nombres de las teclas corresponden al mapa de teclado estadounidense del equipo original.
+
+### Aplicaciones y sesión
 
 | Teclas | Acción |
 | --- | --- |
 | Super + Intro | Abrir Alacritty |
-| Super + Espacio o Ctrl + Espacio | Buscar aplicaciones con Rofi |
-| Super + R | Ejecutar un comando con Rofi |
-| Super + coma | Cambiar entre Columns, Max y Accordion |
-| Super + H / J / K / L | Mover el foco |
-| Super + Mayús + H / J / K / L | Mover ventanas en Columns |
-| Super + = / − | Ampliar o reducir la ventana |
-| Super + N | Restablecer tamaños |
-| Super + 1 a 9 | Cambiar de grupo |
-| Super + Mayús + 1 a 9 | Mover la ventana y seguirla |
-| Super + F / T / W | Pantalla completa, flotante o cerrar |
+| Super + Espacio o Ctrl + Espacio | Buscar aplicaciones con Rofi (drun) |
+| Super + R | Ejecutar un comando con Rofi (run) |
+| Super + Ctrl + R | Recargar la configuración |
+| Super + Ctrl + Q | Salir de Qtile y cerrar la sesión gráfica |
+| Ctrl + Alt + F1 a F7 | Cambiar de consola virtual desde Qtile en Wayland |
+
+### Ventanas y grupos
+
+| Teclas | Acción |
+| --- | --- |
+| Super + 1 a 9 | Mostrar el grupo seleccionado |
+| Super + Mayús + 1 a 9 | Mover la ventana al grupo y seguirla |
+| Super + coma | Volver al modo anterior entre Columns, Max y Accordion |
+| Super + H / L | Ir a izquierda / derecha en Columns o anterior / siguiente en Max y Accordion |
+| Super + J / K | Ir abajo / arriba o siguiente / anterior |
+| Super + Mayús + Espacio | Enfocar la ventana siguiente |
+| Super + W | Cerrar la ventana enfocada |
+| Super + F | Alternar pantalla completa |
+| Super + T | Alternar entre mosaico y ventana flotante |
+| Super + =, Super + Mayús + = o Super + + del teclado numérico | Ampliar la ventana |
+| Super + − de la fila superior o del teclado numérico | Reducir la ventana |
+| Super + N | Restablecer los márgenes de las ventanas del grupo e igualar las divisiones en Columns |
+
+### Solo en Columns
+
+En estos atajos H, J, K y L corresponden a izquierda, abajo, arriba y derecha.
+
+| Teclas | Acción |
+| --- | --- |
+| Super + Mayús + H / J / K / L | Reordenar la ventana en esa dirección |
+| Super + Ctrl + H / J / K / L | Ampliar la ventana hacia ese lado |
+| Super + Mayús + Intro | Alternar entre dividir la columna y mostrar una sola ventana de la columna |
+
+### Ratón y barra
+
+| Gesto | Acción |
+| --- | --- |
+| Super + arrastrar con botón izquierdo | Mover la ventana flotante |
+| Super + arrastrar con botón derecho | Redimensionar la ventana flotante |
+| Super + clic central | Traer la ventana al frente |
+| Clic en los indicadores laterales de Accordion | Ir a la ventana anterior o siguiente |
+| Clic izquierdo / central en el icono del modo | Cambiar al modo siguiente / anterior |
+| Clic derecho en el icono del modo | Alternar texto e icono |
+| Clic o rueda sobre los grupos | Elegir un grupo o recorrerlos |
+| Clic izquierdo / rueda sobre el volumen | Silenciar o reactivar / ajustar el volumen |
+| Clic en el botón de salida | Iniciar la cuenta atrás para salir de Qtile. Otro clic la cancela |
 
 ## Mapa de archivos
 

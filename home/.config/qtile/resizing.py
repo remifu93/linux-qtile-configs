@@ -48,7 +48,8 @@ def resize(qtile, change):
                               screen.dx + screen.dwidth - width - 2*win.borderwidth))
         y = max(screen.dy, min(win.y + (win.height-height)//2,
                               screen.dy + screen.dheight - height - 2*win.borderwidth))
-        win.tweak_float(x=x, y=y, w=width, h=height)
+        win.set_size_floating(width, height)
+        win.set_position_floating(x, y)
         return
     current = qtile.current_layout
     if not isinstance(current, Columns) or not current.redistribute(change):

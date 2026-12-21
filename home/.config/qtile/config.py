@@ -137,6 +137,7 @@ widget_defaults = dict(
 )
 extension_defaults = widget_defaults.copy()
 
+wallpaper = "/usr/share/backgrounds/wallpaper.jpg"
 screens = [
     Screen(
         top=bar.Bar(
@@ -168,7 +169,7 @@ screens = [
             32,
             background=colors["background"],
         ),
-        wallpaper="/usr/share/backgrounds/wallpaper.jpg",
+        wallpaper=wallpaper if os.path.isfile(wallpaper) else None,
         wallpaper_mode="fill",
     ),
 ]
@@ -206,16 +207,31 @@ auto_minimize = True
 
 wl_input_rules = None
 
-wl_xcursor_theme = None
+wl_xcursor_theme = "Adwaita"
 wl_xcursor_size = 24
 
 idle_inhibitors = []  # type: list
 
 wmname = "LG3D"
 
+
+@hook.subscribe.client_managed
+def terminal_opacity(window):
+    if qtile.core.name == "wayland" and any(
+        name.lower() == "alacritty" for name in (window.get_wm_class() or [])
+    ):
+        window.opacity = 0.90
+
+
 @hook.subscribe.startup_once
 def autostart():
-    """Arranca picom (compositor) junto con Qtile."""
+    """Usa el compositor integrado de Wayland o Picom en X11."""
+    if qtile.core.name == "wayland":
+        os.environ["XDG_SESSION_TYPE"] = "wayland"
+        os.environ.setdefault("XDG_CURRENT_DESKTOP", "qtile")
+        return
+    if qtile.core.name != "x11":
+        return
     picom = shutil.which("picom")
     if picom and subprocess.run(
         ["pgrep", "-u", str(os.getuid()), "-x", "picom"],
