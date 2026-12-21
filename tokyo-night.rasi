@@ -1,0 +1,15 @@
+* {
+    font: "JetBrains Mono 11";
+    background-color: transparent;
+    text-color: #a9b1d6;
+    border-color: #414868;
+}
+window { width: 38%; background-color: #1a1b26; border: 2px; border-radius: 12px; padding: 14px; }
+mainbox { spacing: 10px; children: [ inputbar, listview ]; }
+inputbar { children: [ prompt, entry ]; padding: 12px; spacing: 12px; background-color: #24283b; border-radius: 7px; }
+prompt { text-color: #bb9af7; }
+entry { text-color: #c0caf5; placeholder: "Buscar aplicaciones…"; placeholder-color: #7982a9; }
+listview { lines: 8; spacing: 3px; fixed-height: false; border: 0px; }
+element { padding: 9px 12px; border-radius: 6px; spacing: 10px; }
+element selected { background-color: #292e42; text-color: #7aa2f7; }
+element-text, element-icon { background-color: inherit; text-color: inherit; vertical-align: 0.5; }
