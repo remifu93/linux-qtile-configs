@@ -1,0 +1,61 @@
+* {
+    background:     #0F1115;
+    background-alt: #171B22;
+    foreground:     #C7D1E0;
+    selected-normal-foreground: #ECEFF1;
+    selected-normal-background: #3F51B5;
+    urgent-foreground: #CF6679;
+    urgent-background: #1A1F24;
+    border-color:   #3F51B5;
+    separatorcolor: #3F51B5;
+}
+
+window {
+    width: 45%;
+    border: 2px;
+    border-color: #3F51B5;
+    background-color: #0F1115;
+    border-radius: 8px;
+}
+
+mainbox {
+    spacing: 6px;
+    padding: 8px;
+    background-color: #0F1115;
+}
+
+inputbar {
+    background-color: #171B22;
+    text-color: #C7D1E0;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+prompt {
+    text-color: #5C6BC0;
+}
+
+entry {
+    background-color: #171B22;
+    text-color: #C7D1E0;
+}
+
+listview {
+    background-color: #0F1115;
+}
+
+element {
+    text-color: #C7D1E0;
+    padding: 6px;
+    border-radius: 4px;
+}
+
+element selected {
+    background-color: #3F51B5;
+    text-color: #ECEFF1;
+}
+
+element urgent {
+    background-color: #1A1F24;
+    text-color: #CF6679;
+}

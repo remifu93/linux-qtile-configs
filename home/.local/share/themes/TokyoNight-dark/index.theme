@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=TokyoNight-dark
+Comment=A Material Design theme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=TokyoNight-dark
+MetacityTheme=TokyoNight-dark
+IconTheme=Papirus-Dark
+CursorTheme=Adwaita
+CursorSize=24

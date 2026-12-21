@@ -7,12 +7,11 @@ from resizing import Columns, Max, resize
 from libqtile import bar, hook, layout, qtile, widget
 from libqtile.config import Click, Drag, Group, Key, Match, Screen
 from libqtile.lazy import lazy
-from libqtile.utils import guess_terminal
 
 os.environ.setdefault("QT_STYLE_OVERRIDE", "kvantum")
 
 mod = "mod4"
-terminal = guess_terminal()
+terminal = "alacritty"
 rofi_theme = os.path.expanduser("~/.config/qtile/tokyo-night.rasi")
 launcher = f"rofi -show drun -theme {rofi_theme}"
 
